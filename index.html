@@ -1,379 +1,428 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sukhmanjot Kaur — Portfolio</title>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Sukhman Kaur · Data Science & Analytics</title>
+<meta name="description" content="Sukhman Kaur, Data Science and Analytics graduate from UC Merced. Projects, about, and resume." />
+<link rel="icon" href="profile.jpg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&display=swap" rel="stylesheet" />
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap');
+  :root {
+    --bg: #FAFAFB;
+    --ink: #0E1220;
+    --muted: #6B7080;
+    --soft: #F1F2F5;
+    --line: #E6E7EB;
+    --radius: 20px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  a { color: inherit; text-decoration: none; }
 
-  :root{
-    --ink: #12203a;
-    --ink-soft: #3b4a63;
-    --paper: #f6f4ee;
-    --paper-line: #dcd7c8;
-    --gold: #a9822f;
-    --gold-deep: #7c5e1f;
-    --ok-green: #3f5b45;
-    --max-w: 880px;
+  /* soft animated gradient glow, top right */
+  .glow {
+    position: fixed; top: -220px; right: -200px; width: 900px; height: 620px;
+    background:
+      radial-gradient(closest-side at 35% 45%, rgba(214, 190, 255, .55), transparent 70%),
+      radial-gradient(closest-side at 65% 40%, rgba(170, 205, 255, .55), transparent 70%),
+      radial-gradient(closest-side at 50% 70%, rgba(255, 200, 225, .45), transparent 70%);
+    filter: blur(40px); z-index: 0; pointer-events: none;
+    animation: drift 14s ease-in-out infinite alternate;
   }
+  @keyframes drift {
+    from { transform: translate(0, 0) scale(1); }
+    to   { transform: translate(-60px, 40px) scale(1.08); }
+  }
+  @media (prefers-reduced-motion: reduce) { .glow { animation: none; } }
 
-  *{box-sizing:border-box;}
-  html{scroll-behavior:smooth;}
-  body{
-    margin:0;
-    background:var(--paper);
-    color:var(--ink);
-    font-family:'Inter',sans-serif;
-    line-height:1.6;
-  }
+  .wrap { position: relative; z-index: 1; max-width: 1160px; margin: 0 auto; padding: 48px 28px 40px; }
 
-  /* subtle graph-paper texture */
-  body{
-    background-image:
-      linear-gradient(var(--paper-line) 1px, transparent 1px),
-      linear-gradient(90deg, var(--paper-line) 1px, transparent 1px);
-    background-size: 32px 32px;
-    background-position: -1px -1px;
-  }
+  /* header */
+  header { display: grid; grid-template-columns: 1fr auto 1fr; align-items: start; }
+  .avatar { width: 60px; height: 60px; border-radius: 50%; object-fit: cover; object-position: center 20%; box-shadow: 0 0 0 3px #fff, 0 4px 14px rgba(0,0,0,.08); }
+  .tabs { display: flex; gap: 2px; background: rgba(230, 231, 238, .75); backdrop-filter: blur(10px); padding: 4px; border-radius: 14px; }
+  .tab { border: 0; background: transparent; font: inherit; font-size: 16px; font-weight: 500; color: var(--muted); padding: 7px 14px; border-radius: 10px; cursor: pointer; transition: background .2s, color .2s; }
+  .tab:hover { color: var(--ink); }
+  .tab[aria-selected="true"] { background: #fff; color: var(--ink); box-shadow: 0 1px 3px rgba(0,0,0,.06); }
 
-  a{color:var(--gold-deep);}
+  .intro { margin-top: 22px; max-width: 560px; }
+  .intro h1 { font-size: 42px; font-weight: 500; letter-spacing: -.02em; line-height: 1.15; }
+  .intro p { color: var(--muted); font-size: 17px; margin-top: 12px; }
+  .cta { display: flex; gap: 10px; margin-top: 22px; flex-wrap: wrap; }
+  .btn { display: inline-block; font-size: 16px; font-weight: 500; padding: 9px 14px; border-radius: 12px; transition: transform .15s, background .2s; }
+  .btn:active { transform: scale(.98); }
+  .btn-dark { background: var(--ink); color: #fff; }
+  .btn-dark:hover { background: #262b3b; }
+  .btn-light { background: var(--soft); border: 1px solid var(--line); }
+  .btn-light:hover { background: #e9eaee; }
 
-  .wrap{max-width:var(--max-w); margin:0 auto; padding:0 24px;}
+  section.panel { display: none; margin-top: 60px; animation: fade .35s ease; }
+  section.panel.active { display: block; }
+  @keyframes fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 
-  /* HERO */
-  header.hero{
-    padding: 96px 0 72px;
-    border-bottom: 2px solid var(--ink);
-  }
-  .eyebrow{
-    font-family:'IBM Plex Mono', monospace;
-    font-size: 12.5px;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--gold-deep);
-    display:flex;
-    align-items:center;
-    gap:10px;
-    margin-bottom: 22px;
-  }
-  .eyebrow::before{
-    content:"";
-    width:22px; height:1px;
-    background:var(--gold-deep);
-    display:inline-block;
-  }
-  h1{
-    font-family:'Source Serif 4', serif;
-    font-weight:700;
-    font-size: clamp(38px, 6vw, 58px);
-    line-height:1.08;
-    margin:0 0 20px;
-    letter-spacing:-0.01em;
-  }
-  h1 em{
-    font-style:italic;
-    color: var(--gold-deep);
-  }
-  .lede{
-    font-size:18px;
-    color:var(--ink-soft);
-    max-width:620px;
-    margin:0 0 30px;
-  }
-  .meta-row{
-    display:flex; flex-wrap:wrap; gap:10px 28px;
-    font-family:'IBM Plex Mono', monospace;
-    font-size:13px;
-    color:var(--ink-soft);
-  }
-  .meta-row span::before{content:"— ";}
+  /* projects */
+  .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 24px; }
+  .card { display: block; }
+  .thumb { position: relative; aspect-ratio: 4 / 3; border-radius: var(--radius); overflow: hidden; transition: transform .35s ease; }
+  .card:hover .thumb { transform: translateY(-4px); }
+  .thumb svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .g1 { background: linear-gradient(135deg, #CFE0FF 0%, #E9DDFF 55%, #FFD9E8 100%); }
+  .g2 { background: linear-gradient(135deg, #FFE1D2 0%, #F7D6EE 50%, #D9E4FF 100%); }
+  .g3 { background: linear-gradient(135deg, #DCE9FF 0%, #E3F4F1 55%, #F3E2FF 100%); }
+  .g4 { background: linear-gradient(135deg, #FFE9CF 0%, #FFDCE6 50%, #E2DCFF 100%); }
+  .meta { display: flex; justify-content: space-between; gap: 12px; margin-top: 12px; font-size: 16px; }
+  .meta .t { color: var(--ink); }
+  .meta .s { color: var(--muted); white-space: nowrap; }
+  .desc { color: var(--muted); font-size: 15px; margin-top: 4px; }
+  .links { display: flex; gap: 8px; margin-top: 10px; }
+  .pill { font-size: 13px; font-weight: 500; padding: 4px 10px; border-radius: 999px; background: var(--soft); border: 1px solid var(--line); color: var(--ink); }
+  .pill:hover { background: #e9eaee; }
 
-  /* SECTION LABELS */
-  .section{padding: 64px 0;}
-  .section + .section{border-top:1px solid var(--paper-line);}
-  .section-head{
-    display:flex; align-items:baseline; justify-content:space-between;
-    margin-bottom:36px;
-  }
-  .section-num{
-    font-family:'IBM Plex Mono', monospace;
-    color: var(--gold-deep);
-    font-size:13px;
-  }
-  h2{
-    font-family:'Source Serif 4', serif;
-    font-size:28px;
-    margin:0;
-    font-weight:600;
-  }
+  /* about */
+  .about { display: grid; grid-template-columns: 5fr 7fr; gap: 40px; align-items: start; }
+  .photo { border-radius: var(--radius); overflow: hidden; aspect-ratio: 4 / 5; }
+  .photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 22%; display: block; }
+  .caption { text-align: center; color: var(--muted); font-size: 15px; margin-top: 10px; }
+  .about h2 { font-size: 28px; font-weight: 500; line-height: 1.3; letter-spacing: -.01em; }
+  .about h2 span { color: var(--muted); }
+  .about .body p { color: var(--muted); font-size: 16px; margin-top: 18px; }
 
-  /* PROJECT CARDS — case file tabs */
-  .file{
-    position:relative;
-    background:#fffdf8;
-    border:1px solid var(--ink);
-    margin-bottom:28px;
-    padding: 28px 28px 26px;
-  }
-  .file::before{
-    content: attr(data-tab);
-    position:absolute;
-    top:-13px; left:24px;
-    background: var(--ink);
-    color: var(--paper);
-    font-family:'IBM Plex Mono', monospace;
-    font-size:11px;
-    letter-spacing:0.08em;
-    padding:4px 10px;
-    text-transform:uppercase;
-  }
-  .file h3{
-    font-family:'Source Serif 4', serif;
-    font-size:22px;
-    margin: 6px 0 10px;
-  }
-  .file p.desc{
-    margin:0 0 14px;
-    color:var(--ink-soft);
-  }
-  .file ul{
-    margin:0 0 16px;
-    padding-left:18px;
-    color:var(--ink-soft);
-    font-size:15px;
-  }
-  .file ul li{margin-bottom:6px;}
-  .file .finding{
-    font-family:'IBM Plex Mono', monospace;
-    font-size:13px;
-    background:var(--paper);
-    border-left:3px solid var(--gold);
-    padding:10px 14px;
-    color:var(--ink);
-    margin-bottom:16px;
-  }
-  .file-links{
-    display:flex; gap:18px;
-    font-family:'IBM Plex Mono', monospace;
-    font-size:13px;
-  }
-  .file-links a{text-decoration:none; border-bottom:1px solid var(--gold-deep);}
-  .file-links a:hover{color:var(--ink);}
+  hr { border: 0; border-top: 1px solid var(--line); margin: 64px 0; }
+  h3.sec { font-size: 26px; font-weight: 500; line-height: 1.25; letter-spacing: -.01em; margin-bottom: 26px; }
+  h3.sec span { color: var(--muted); display: block; }
+  h3.small { font-size: 20px; font-weight: 500; margin-bottom: 22px; }
+  h3.small span { color: var(--muted); }
 
-  /* RESEARCH */
-  .research{
-    background:#fffdf8;
-    border:1px solid var(--ink);
-    padding:28px;
-  }
-  .research h3{
-    font-family:'Source Serif 4', serif;
-    font-size:20px;
-    margin:0 0 4px;
-  }
-  .research .role-meta{
-    font-family:'IBM Plex Mono', monospace;
-    font-size:12.5px;
-    color:var(--gold-deep);
-    margin-bottom:16px;
-    display:block;
-  }
-  .research ul{margin:0; padding-left:18px; color:var(--ink-soft);}
-  .research ul li{margin-bottom:8px;}
+  .chips { display: flex; flex-wrap: wrap; gap: 10px; }
+  .chip { display: inline-flex; align-items: center; gap: 10px; background: var(--soft); border-radius: 12px; padding: 8px 14px 8px 8px; font-size: 16px; font-weight: 500; }
+  .chip i { width: 32px; height: 32px; border-radius: 8px; display: grid; place-items: center; font-style: normal; font-size: 17px; background: #fff; }
+  .chip.plain { padding: 8px 16px; }
 
-  /* SKILLS */
-  .skills-grid{
-    display:grid;
-    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-    gap: 20px;
-  }
-  .skill-block .label{
-    font-family:'IBM Plex Mono', monospace;
-    font-size:11.5px;
-    letter-spacing:0.1em;
-    text-transform:uppercase;
-    color:var(--gold-deep);
-    display:block;
-    margin-bottom:8px;
-  }
-  .skill-block .items{
-    font-size:15px;
-    color:var(--ink);
-  }
+  .values { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+  .value { background: var(--soft); border-radius: 16px; padding: 20px; }
+  .value b { font-weight: 500; font-size: 17px; }
+  .value p { color: var(--muted); font-size: 15px; margin-top: 8px; }
 
-  /* CONTACT / FOOTER */
-  footer{
-    padding: 56px 0 72px;
-    border-top:2px solid var(--ink);
-  }
-  footer h2{margin-bottom:14px;}
-  .contact-line{
-    font-family:'IBM Plex Mono', monospace;
-    font-size:15px;
-  }
-  .contact-line a{margin-right:22px;}
-  .stamp{
-    margin-top:40px;
-    font-family:'IBM Plex Mono', monospace;
-    font-size:11px;
-    color:var(--ink-soft);
-    letter-spacing:0.06em;
-  }
+  /* resume */
+  .job { display: grid; grid-template-columns: 36px 1fr; gap: 16px; padding: 22px 0; border-bottom: 1px dashed var(--line); }
+  .job:last-child { border-bottom: 0; }
+  .logo { width: 34px; height: 34px; border-radius: 9px; display: grid; place-items: center; font-size: 13px; font-weight: 600; color: #fff; }
+  .job h4 { font-size: 17px; font-weight: 500; }
+  .job .when { color: var(--muted); font-size: 15px; margin-top: 2px; }
+  .job p { color: var(--muted); font-size: 16px; margin-top: 10px; max-width: 900px; }
+  .tools { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .tool { display: flex; align-items: center; gap: 12px; background: var(--soft); border-radius: 14px; padding: 12px; }
+  .tool i { width: 40px; height: 40px; border-radius: 10px; display: grid; place-items: center; font-style: normal; font-weight: 600; font-size: 14px; color: #fff; flex: none; }
+  .tool b { font-weight: 500; display: block; font-size: 16px; }
+  .tool span { color: var(--muted); font-size: 14px; }
+  .item { padding: 14px 0; border-bottom: 1px dashed var(--line); }
+  .item:last-child { border-bottom: 0; }
+  .item b { font-weight: 500; font-size: 16px; }
+  .item div { color: var(--muted); font-size: 15px; }
 
-  @media (max-width:600px){
-    header.hero{padding:64px 0 48px;}
-    .section{padding:48px 0;}
-  }
+  /* footer */
+  footer { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 24px; border-top: 1px solid var(--line); margin-top: 80px; padding-top: 48px; }
+  .fname { display: flex; align-items: center; gap: 10px; font-size: 18px; font-weight: 500; }
+  .fname img { width: 30px; height: 30px; border-radius: 50%; object-fit: cover; object-position: center 20%; }
+  footer p { color: var(--muted); font-size: 15px; margin-top: 12px; max-width: 380px; }
+  footer h5 { font-size: 16px; font-weight: 500; margin-bottom: 10px; }
+  footer ul { list-style: none; }
+  footer li { margin: 6px 0; }
+  footer li a, footer li button { color: var(--muted); font-size: 15px; background: none; border: 0; font: inherit; cursor: pointer; padding: 0; }
+  footer li a:hover, footer li button:hover { color: var(--ink); }
 
-  @media (prefers-reduced-motion: reduce){
-    html{scroll-behavior:auto;}
+  @media (max-width: 860px) {
+    header { grid-template-columns: 1fr; gap: 18px; }
+    .tabs { justify-self: start; }
+    .grid, .about { grid-template-columns: 1fr; }
+    .values { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .tools { grid-template-columns: 1fr; }
+    footer { grid-template-columns: 1fr; }
+    .intro h1 { font-size: 34px; }
   }
 </style>
 </head>
 <body>
+<div class="glow" aria-hidden="true"></div>
 
-<header class="hero">
-  <div class="wrap">
-    <div class="eyebrow">Portfolio</div>
-    <h1>Sukhmanjot Kaur</h1>
-    <p class="lede">Data Science &amp; Analytics. I work on data analysis, research, and building tools that turn raw data into something people can actually use.</p>
-    <div class="meta-row">
-      <span>Data Science &amp; Analytics, Business Emphasis — UC Merced</span>
-      <span>Central Valley, CA</span>
+<div class="wrap">
+  <header>
+    <img class="avatar" src="profile.jpg" alt="Sukhman Kaur" />
+    <nav class="tabs" role="tablist" aria-label="Sections">
+      <button class="tab" role="tab" data-tab="projects" aria-selected="true">Projects</button>
+      <button class="tab" role="tab" data-tab="about" aria-selected="false">About</button>
+      <button class="tab" role="tab" data-tab="resume" aria-selected="false">Resume</button>
+    </nav>
+    <div></div>
+  </header>
+
+  <div class="intro">
+    <h1>Sukhman Kaur</h1>
+    <p>Data Science &amp; Analytics grad focused on clean data, clear answers, and tools people actually use.</p>
+    <div class="cta">
+      <a class="btn btn-dark" href="#" data-go="projects">My latest work</a>
+      <a class="btn btn-light" href="mailto:sukhman6784@gmail.com">Let's chat</a>
     </div>
   </div>
-</header>
 
-<section class="section" id="projects">
-  <div class="wrap">
-    <div class="section-head">
-      <h2>Projects</h2>
-      <span class="section-num">01</span>
+  <!-- PROJECTS -->
+  <section class="panel active" id="p-projects" role="tabpanel">
+    <div class="grid">
+
+      <a class="card" href="https://ucm-dsa-capstone.shinyapps.io/faculty-meeting-scheduler" target="_blank" rel="noopener">
+        <div class="thumb g1">
+          <svg viewBox="0 0 400 300" aria-hidden="true">
+            <rect x="40" y="38" width="320" height="224" rx="14" fill="#fff" opacity=".95"/>
+            <text x="62" y="70" font-family="Manrope, sans-serif" font-size="13" font-weight="600" fill="#0E1220">Open meeting times</text>
+            <text x="62" y="86" font-family="Manrope, sans-serif" font-size="9" fill="#8A8FA0">School of Engineering · Spring</text>
+            <g font-family="Manrope, sans-serif" font-size="8" fill="#8A8FA0">
+              <text x="100" y="110">Mon</text><text x="148" y="110">Tue</text><text x="196" y="110">Wed</text><text x="244" y="110">Thu</text><text x="292" y="110">Fri</text>
+              <text x="62" y="132">9 AM</text><text x="62" y="162">11 AM</text><text x="62" y="192">1 PM</text><text x="62" y="222">3 PM</text>
+            </g>
+            <g>
+              <rect x="94" y="120" width="40" height="22" rx="5" fill="#E7EAF3"/><rect x="142" y="120" width="40" height="22" rx="5" fill="#C9DAFF"/><rect x="190" y="120" width="40" height="22" rx="5" fill="#E7EAF3"/><rect x="238" y="120" width="40" height="22" rx="5" fill="#E7EAF3"/><rect x="286" y="120" width="40" height="22" rx="5" fill="#C9DAFF"/>
+              <rect x="94" y="150" width="40" height="22" rx="5" fill="#E9DDFF"/><rect x="142" y="150" width="40" height="22" rx="5" fill="#E7EAF3"/><rect x="190" y="150" width="40" height="22" rx="5" fill="#B9E3D3"/><rect x="238" y="150" width="40" height="22" rx="5" fill="#E7EAF3"/><rect x="286" y="150" width="40" height="22" rx="5" fill="#E7EAF3"/>
+              <rect x="94" y="180" width="40" height="22" rx="5" fill="#E7EAF3"/><rect x="142" y="180" width="40" height="22" rx="5" fill="#FFD9E8"/><rect x="190" y="180" width="40" height="22" rx="5" fill="#E7EAF3"/><rect x="238" y="180" width="40" height="22" rx="5" fill="#B9E3D3"/><rect x="286" y="180" width="40" height="22" rx="5" fill="#E9DDFF"/>
+              <rect x="94" y="210" width="40" height="22" rx="5" fill="#B9E3D3"/><rect x="142" y="210" width="40" height="22" rx="5" fill="#E7EAF3"/><rect x="190" y="210" width="40" height="22" rx="5" fill="#C9DAFF"/><rect x="238" y="210" width="40" height="22" rx="5" fill="#E7EAF3"/><rect x="286" y="210" width="40" height="22" rx="5" fill="#E7EAF3"/>
+            </g>
+          </svg>
+        </div>
+        <div class="meta"><span class="t">Turning weeks of scheduling into a live app</span><span class="s">Capstone · 2026</span></div>
+        <div class="desc">Faculty Meeting Scheduler for UC Merced's School of Engineering, built in R Shiny on registrar course data.</div>
+        <div class="links"><span class="pill">Live demo ↗</span></div>
+      </a>
+
+      <a class="card" href="https://github.com/Sukhmank5/llm-sentiment-benchmark" target="_blank" rel="noopener">
+        <div class="thumb g3">
+          <svg viewBox="0 0 400 300" aria-hidden="true">
+            <rect x="40" y="38" width="320" height="224" rx="14" fill="#fff" opacity=".95"/>
+            <text x="62" y="70" font-family="Manrope, sans-serif" font-size="13" font-weight="600" fill="#0E1220">Accuracy on 500 IMDB reviews</text>
+            <g font-family="Manrope, sans-serif" font-size="9" fill="#5B6070">
+              <text x="62" y="104">RoBERTa-large</text><text x="62" y="134">BERT (IMDB)</text><text x="62" y="164">DistilBERT</text><text x="62" y="194">Multilingual stars</text><text x="62" y="224">Twitter RoBERTa</text>
+            </g>
+            <g>
+              <rect x="150" y="94" width="170" height="14" rx="7" fill="#7C9CFF"/>
+              <rect x="150" y="124" width="160" height="14" rx="7" fill="#A9BEFF"/>
+              <rect x="150" y="154" width="152" height="14" rx="7" fill="#C2D1FF"/>
+              <rect x="150" y="184" width="140" height="14" rx="7" fill="#D6C8FF"/>
+              <rect x="150" y="214" width="112" height="14" rx="7" fill="#F2C9DD"/>
+            </g>
+            <g font-family="Manrope, sans-serif" font-size="9" font-weight="600" fill="#0E1220">
+              <text x="326" y="105">94.4%</text><text x="316" y="135">91.6%</text><text x="308" y="165">89.0%</text><text x="296" y="195">85.6%</text><text x="268" y="225">78.4%</text>
+            </g>
+          </svg>
+        </div>
+        <div class="meta"><span class="t">Testing which AI model reads reviews best</span><span class="s">Generative AI · 2026</span></div>
+        <div class="desc">Compared 5 Hugging Face models on 500 movie reviews. RoBERTa-large scored highest at 94.4% accuracy.</div>
+        <div class="links"><span class="pill">Code ↗</span></div>
+      </a>
+
+      <a class="card" href="https://github.com/Sukhmank5/prion-fibril-membrane-research" target="_blank" rel="noopener">
+        <div class="thumb g2">
+          <svg viewBox="0 0 400 300" aria-hidden="true">
+            <rect x="40" y="38" width="320" height="224" rx="14" fill="#fff" opacity=".95"/>
+            <text x="62" y="70" font-family="Manrope, sans-serif" font-size="13" font-weight="600" fill="#0E1220">Residue distance to membrane</text>
+            <g id="hm"></g>
+            <text x="62" y="246" font-family="Manrope, sans-serif" font-size="9" fill="#8A8FA0">Residue index →</text>
+          </svg>
+        </div>
+        <div class="meta"><span class="t">Mapping where a prion fibril binds to membranes</span><span class="s">Research · UC Merced</span></div>
+        <div class="desc">Analyzed a 411-residue prion fibril in Python and presented the results to about 200 people.</div>
+        <div class="links"><span class="pill">Code ↗</span></div>
+      </a>
+
+      <a class="card" href="https://github.com/Sukhmank5/Data-analysis-optimization-R" target="_blank" rel="noopener">
+        <div class="thumb g4">
+          <svg viewBox="0 0 400 300" aria-hidden="true">
+            <rect x="40" y="38" width="320" height="224" rx="14" fill="#fff" opacity=".95"/>
+            <text x="62" y="70" font-family="Manrope, sans-serif" font-size="13" font-weight="600" fill="#0E1220">PE10 vs. real price</text>
+            <text x="62" y="86" font-family="Manrope, sans-serif" font-size="9" fill="#8A8FA0">R² = 0.58</text>
+            <g fill="#F2A7C3" opacity=".8">
+              <circle cx="90" cy="220" r="4"/><circle cx="104" cy="214" r="4"/><circle cx="118" cy="222" r="4"/><circle cx="132" cy="204" r="4"/><circle cx="146" cy="210" r="4"/><circle cx="160" cy="194" r="4"/><circle cx="174" cy="200" r="4"/><circle cx="188" cy="180" r="4"/><circle cx="202" cy="190" r="4"/><circle cx="216" cy="170" r="4"/><circle cx="230" cy="176" r="4"/><circle cx="244" cy="156" r="4"/><circle cx="258" cy="166" r="4"/><circle cx="272" cy="146" r="4"/><circle cx="286" cy="150" r="4"/><circle cx="300" cy="130" r="4"/><circle cx="314" cy="138" r="4"/><circle cx="328" cy="118" r="4"/>
+            </g>
+            <line x1="80" y1="226" x2="336" y2="118" stroke="#7C6CF2" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="meta"><span class="t">Testing whether PE10 predicts market prices</span><span class="s">Analysis · R</span></div>
+        <div class="desc">Used 150 years of S&amp;P 500 data to show the PE10 ratio explains 58% of the variance in real prices.</div>
+        <div class="links"><span class="pill">Code ↗</span></div>
+      </a>
+
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="panel" id="p-about" role="tabpanel">
+    <div class="about">
+      <div>
+        <div class="photo"><img src="grad.jpg" alt="Sukhman in her UC Merced grad stole" /></div>
+        <div class="caption">Grad photos at UC Merced</div>
+      </div>
+      <div class="body">
+        <h2>Hi, I'm Sukhman.<br /><span>A data person who likes making messy things clear.</span></h2>
+        <p>I just graduated from UC Merced with a B.A. in Data Science &amp; Analytics, with a Business Emphasis and a minor in Management Analytics &amp; Decision-Making. I'm the first in my family to go to college, and I'm based in California's Central Valley, close to the Bay Area.</p>
+        <p>Most of my work sits where data meets real people. For my capstone, my teammate and I built a live scheduling app for our School of Engineering. In a research lab, I analyzed protein simulation data in Python. At a law office, I checked case trackers every day and helped clients in English, Punjabi, and Hindi.</p>
+        <p>What I care about most is getting the details right. I like checking data until it's trustworthy, finding why something broke, and turning results into something a team can use.</p>
+        <div class="cta"><a class="btn btn-light" href="mailto:sukhman6784@gmail.com">Say hi</a></div>
+      </div>
     </div>
 
-    <article class="file" data-tab="R / Shiny">
-      <h3>Faculty Meeting Scheduler</h3>
-      <p class="desc">A reactive R/Shiny application built for UC Merced's capstone program to solve a real scheduling bottleneck for faculty.</p>
-      <ul>
-        <li>Color-coded calendar UI with department/subject filters and a multi-instructor sidebar</li>
-        <li>Cleaned data pipeline integrated directly into reactive front-end logic</li>
-        <li>Deployed live for real use, not just a class demo</li>
-      </ul>
-      <div class="file-links">
-        <a href="https://ucm-dsa-capstone.shinyapps.io/faculty-meeting-scheduler/" target="_blank">Live App →</a>
-        <a href="https://github.com/Sukhmank5/faculty-meeting-scheduler" target="_blank">Repository →</a>
-      </div>
-    </article>
+    <hr />
 
-    <article class="file" data-tab="R / Regression">
-      <h3>S&amp;P 500 Valuation Analysis</h3>
-      <p class="desc">A regression study testing whether the Shiller PE Ratio (PE10) holds up as a predictor of long-run, inflation-adjusted market prices.</p>
-      <ul>
-        <li>1,768 monthly observations spanning 1871–2018</li>
-        <li>Validated normality and homoscedasticity assumptions via residual diagnostics</li>
-      </ul>
-      <div class="finding">Finding — PE10 explains 58% of variance in real market prices (R² = 0.58, p &lt; 2e-16)</div>
-      <div class="file-links">
-        <a href="https://github.com/Sukhmank5/Data-analysis-optimization-R" target="_blank">Repository →</a>
-      </div>
-    </article>
-
-    <article class="file" data-tab="R / ggplot2">
-      <h3>COVID-19 Global Data Analysis</h3>
-      <p class="desc">A comparative look at case trends and mortality rates across countries during the pandemic.</p>
-      <ul>
-        <li>Visualized case and mortality trends across India, the United States, and Brazil</li>
-        <li>Built entirely in R using ggplot2</li>
-      </ul>
-      <div class="file-links">
-        <a href="https://github.com/Sukhmank5/covid-analysis-r" target="_blank">Repository →</a>
-      </div>
-    </article>
-
-    <article class="file" data-tab="R / Shiny">
-      <h3>Mental Health Awareness Dashboard</h3>
-      <p class="desc">An interactive Shiny dashboard built on real survey data, tracking mental health trends among U.S. college-aged individuals.</p>
-      <ul>
-        <li>Explores patterns across demographics and risk factors for ages 18–25</li>
-        <li>Designed for a non-technical audience to explore the data themselves</li>
-      </ul>
-      <div class="file-links">
-        <a href="https://github.com/Sukhmank5/Mental-Health" target="_blank">Repository →</a>
-      </div>
-    </article>
-    <article class="file" data-tab="Python / MD Simulation">
-      <h3>Prion Protein Fibril-Membrane Data Analysis</h3>
-      <p class="desc">A structural bioinformatics study on how prion protein fibrils interact with cell membranes, conducted through UC Merced's Undergraduate Research Opportunities Center (UROC).</p>
-      <ul>
-        <li>Coarse-grained molecular dynamics simulations using the Martini forcefield and GROMACS</li>
-        <li>Measured fibril residue distances to the membrane surface and characterized residue exposure using SASA and hydropathy</li>
-        <li>Identified localized membrane deformation at the fibril anchoring site</li>
-      </ul>
-      <div class="file-links">
-        <a href="https://github.com/Sukhmank5/prion-fibril-membrane-research" target="_blank">Repository →</a>
-      </div>
-    </article>
-  </div>
-</section>
-
-<section class="section" id="research">
-  <div class="wrap">
-    <div class="section-head">
-      <h2>Research</h2>
-      <span class="section-num">02</span>
+    <h3 class="sec">The values<span>behind my work</span></h3>
+    <div class="values">
+      <div class="value"><b>Accuracy</b><p>I double check the data before anyone uses it. Small errors turn into big ones.</p></div>
+      <div class="value"><b>Ownership</b><p>When I take on a project, I see it through, from the messy start to the final result.</p></div>
+      <div class="value"><b>Clarity</b><p>I explain results in plain words so everyone on the team can act on them.</p></div>
+      <div class="value"><b>Teamwork</b><p>My best work came from building with others, like my capstone teammate and lab mentors.</p></div>
     </div>
-    <div class="research">
-      <h3>Core Research Fellow</h3>
-      <span class="role-meta">University of California, Merced — Sep 2025 to May 2026</span>
-      <ul>
-        <li>Conducted computational data analysis on prion protein-membrane interactions to identify structural deformation patterns</li>
-        <li>Designed and executed a qualitative research study on student success and equity initiatives</li>
-        <li>Collaborated with faculty mentors and peers throughout all phases of the research process</li>
-        <li>Presented original findings at a university-wide research showcase</li>
-      </ul>
-    </div>
-  </div>
-</section>
 
-<section class="section" id="skills">
-  <div class="wrap">
-    <div class="section-head">
-      <h2>Skills</h2>
-      <span class="section-num">03</span>
+    <hr />
+
+    <h3 class="sec">Languages<span>I speak</span></h3>
+    <div class="chips">
+      <span class="chip"><i>🇺🇸</i>English</span>
+      <span class="chip"><i>🇮🇳</i>Punjabi</span>
+      <span class="chip"><i>🇮🇳</i>Hindi</span>
     </div>
-    <div class="skills-grid">
-      <div class="skill-block">
-        <span class="label">Languages</span>
-        <div class="items">Python, R, SQL, Java, Stata</div>
-      </div>
-      <div class="skill-block">
-        <span class="label">Analysis</span>
-        <div class="items">Regression, hypothesis testing, qualitative coding, time series</div>
-      </div>
-      <div class="skill-block">
-        <span class="label">Visualization</span>
-        <div class="items">ggplot2, Tableau, R Shiny</div>
-      </div>
-      <div class="skill-block">
-        <span class="label">Tools</span>
-        <div class="items">Excel, JupyterHub, Qualtrics, Google Workspace</div>
+  </section>
+
+  <!-- RESUME -->
+  <section class="panel" id="p-resume" role="tabpanel">
+    <div class="job">
+      <div class="logo" style="background:#7C6CF2">AP</div>
+      <div>
+        <h4>Grantwriting &amp; Data Research Intern @ Autistic People of Color Fund</h4>
+        <div class="when">Sep 2026 – Dec 2026 · Remote</div>
+        <p>Ran outreach to nearly 100 organizations and tracked it in a shared sheet. Analyzed survey data, traced bounced emails to outdated contacts, wrote a poverty policy brief, and made infographics for the employment and mental health briefs.</p>
       </div>
     </div>
-  </div>
-</section>
-
-<footer>
-  <div class="wrap">
-    <h2>Get in touch</h2>
-    <div class="contact-line">
-      <a href="mailto:sukhman6784@gmail.com">sukhman6784@gmail.com</a>
-      <a href="www.linkedin.com/in/sukhman-kaur-0b0798194" target="_blank">LinkedIn</a>
-      <a href="https://github.com/Sukhmank5" target="_blank">GitHub</a>
+    <div class="job">
+      <div class="logo" style="background:#2E5AAC">UC</div>
+      <div>
+        <h4>Core Research Fellow @ UC Merced</h4>
+        <div class="when">2025 – 2026 · Merced, CA</div>
+        <p>Analyzed molecular dynamics simulations of a 411-residue prion fibril in Python (MDAnalysis) and built heatmaps showing where it binds to membranes. Presented the poster at UC Merced's research symposium.</p>
+      </div>
     </div>
-    <div class="stamp">Filed from Central Valley, CA</div>
-  </div>
-</footer>
+    <div class="job">
+      <div class="logo" style="background:#C2410C">LO</div>
+      <div>
+        <h4>Legal Office Intern @ Law Office</h4>
+        <div class="when">2025 · Modesto, CA</div>
+        <p>Audited case trackers daily to catch errors, kept confidential client records organized, and communicated with clients in English, Punjabi, and Hindi.</p>
+      </div>
+    </div>
 
+    <hr />
+
+    <h3 class="small">Tools <span>powering my work</span></h3>
+    <div class="tools">
+      <div class="tool"><i style="background:#3776AB">Py</i><div><b>Python</b><span>pandas, NumPy, Matplotlib</span></div></div>
+      <div class="tool"><i style="background:#276DC3">R</i><div><b>R &amp; Shiny</b><span>Apps, regression, ggplot2</span></div></div>
+      <div class="tool"><i style="background:#00758F">SQL</i><div><b>SQL</b><span>MySQL queries</span></div></div>
+      <div class="tool"><i style="background:#1D6F42">XL</i><div><b>Excel &amp; Sheets</b><span>Pivot tables, VLOOKUP, validation</span></div></div>
+      <div class="tool"><i style="background:#F2A93B">HF</i><div><b>Hugging Face</b><span>Transformers, model testing</span></div></div>
+      <div class="tool"><i style="background:#D97757">AI</i><div><b>Claude &amp; ChatGPT</b><span>Research, prompt testing</span></div></div>
+    </div>
+
+    <hr />
+
+    <h3 class="small">Skills</h3>
+    <div class="chips">
+      <span class="chip plain">Data cleaning</span>
+      <span class="chip plain">Data validation</span>
+      <span class="chip plain">Data quality audits</span>
+      <span class="chip plain">Root cause analysis</span>
+      <span class="chip plain">Dashboards &amp; reporting</span>
+      <span class="chip plain">Survey analysis</span>
+      <span class="chip plain">Project coordination</span>
+      <span class="chip plain">LLM output review</span>
+      <span class="chip plain">Documentation</span>
+    </div>
+
+    <hr />
+
+    <h3 class="small">Awards</h3>
+    <div class="item"><b>Dean's Honor List</b><div>UC Merced · Spring 2025 and Spring 2026</div></div>
+    <div class="item"><b>Certificate of Recognition for presenting research</b><div>Opportunity Fellowship Program, UC Merced · 2026</div></div>
+
+    <hr />
+
+    <h3 class="small">Education</h3>
+    <div class="item"><b>B.A. in Data Science &amp; Analytics, Business Emphasis</b><div>Minor in Management Analytics &amp; Decision-Making · 2022 – 2026 · University of California, Merced</div></div>
+    <div class="item"><b>Introduction to Generative AI (CNET-144)</b><div>2026 · Ohlone College</div></div>
+  </section>
+
+  <footer>
+    <div>
+      <div class="fname"><img src="profile.jpg" alt="" />Sukhman Kaur</div>
+      <p>Data Science &amp; Analytics grad focused on clean data, clear answers, and tools people actually use.</p>
+    </div>
+    <div>
+      <h5>Links</h5>
+      <ul>
+        <li><button data-go="projects">Work</button></li>
+        <li><button data-go="about">About</button></li>
+        <li><button data-go="resume">Resume</button></li>
+      </ul>
+    </div>
+    <div>
+      <h5>Contact</h5>
+      <ul>
+        <li><a href="mailto:sukhman6784@gmail.com">sukhman6784@gmail.com</a></li>
+        <li><a href="https://www.linkedin.com/in/sukhman-kaur-0b0798194" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="https://github.com/Sukhmank5" target="_blank" rel="noopener">GitHub</a></li>
+      </ul>
+    </div>
+  </footer>
+</div>
+
+<script>
+  // heatmap for the research card
+  (function () {
+    var g = document.getElementById('hm');
+    if (!g) return;
+    var cols = ['#EEF1FA', '#D6E0FF', '#B4C6FF', '#E3C9FF', '#F6B8D2'];
+    var svgns = 'http://www.w3.org/2000/svg', html = '';
+    for (var r = 0; r < 6; r++) {
+      for (var c = 0; c < 20; c++) {
+        var v = Math.abs(Math.sin(c * 0.55 + r * 0.9) + Math.cos(c * 0.21 - r * 0.4)) / 2;
+        var i = Math.min(4, Math.floor(v * 5));
+        html += '<rect x="' + (62 + c * 14.4) + '" y="' + (90 + r * 22) + '" width="12.4" height="19" rx="3" fill="' + cols[i] + '"/>';
+      }
+    }
+    g.innerHTML = html;
+  })();
+
+  // tabs
+  var tabs = document.querySelectorAll('.tab');
+  function show(name) {
+    tabs.forEach(function (t) { t.setAttribute('aria-selected', t.dataset.tab === name ? 'true' : 'false'); });
+    document.querySelectorAll('.panel').forEach(function (p) { p.classList.toggle('active', p.id === 'p-' + name); });
+    try { history.replaceState(null, '', '#' + name); } catch (e) {}
+  }
+  tabs.forEach(function (t) { t.addEventListener('click', function () { show(t.dataset.tab); }); });
+  document.querySelectorAll('[data-go]').forEach(function (el) {
+    el.addEventListener('click', function (e) {
+      e.preventDefault();
+      show(el.dataset.go);
+      document.querySelector('.tabs').scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+  var start = (location.hash || '').replace('#', '');
+  if (['projects', 'about', 'resume'].indexOf(start) > -1) show(start);
+</script>
 </body>
 </html>
